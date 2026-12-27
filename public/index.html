@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFE GOES ON | Student Job Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="brand">life goes on<span>.</span></a>
+
+    <nav class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#jobs" class="nav-link">Find jobs</a>
+        <a href="#categories" class="nav-link">Categories</a>
+    </nav>
+
+    <button class="primary-btn" id="openModal">+ Add vacancy</button>
+</header>
+
+<main class="container" id="home">
+
+    <section class="intro">
+        <div>
+            <p class="eyebrow">STUDENT JOB & INTERNSHIP BOARD</p>
+            <h1>Find your next <span>opportunity.</span></h1>
+            <p class="intro-text">Explore internships and part-time jobs. Find something that matches your skills and goals.</p>
+        </div>
+    </section>
+
+    <section class="quick-stats">
+        <div class="stat">
+            <span>Total vacancies</span>
+            <strong id="totalJobs">--</strong>
+        </div>
+        <div class="stat" id="categories">
+            <span>Categories</span>
+            <strong id="totalCategories">--</strong>
+        </div>
+    </section>
+
+    <section class="jobs-section" id="jobs">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">EXPLORE AVAILABLE POSITIONS</p>
+                <h2>Latest vacancies</h2>
+            </div>
+            <span id="resultsCount">Loading...</span>
+        </div>
+
+        <div class="currency-panel">
+            <label for="displayCountry">Display salaries in</label>
+            <select id="displayCountry"></select>
+            <span id="currencyNote">Choose a country to change displayed currency.</span>
+        </div>
+
+        <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search by job title or company">
+
+            <select id="countryFilter">
+                <option value="">All countries</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="">All categories</option>
+            </select>
+
+            <select id="typeFilter">
+                <option value="">All job types</option>
+                <option value="Internship">Internship</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Full-time">Full-time</option>
+            </select>
+        </div>
+
+        <div id="jobsGrid" class="jobs-grid">
+            <p class="loading">Loading vacancies...</p>
+        </div>
+    </section>
+
+    <footer>
+        <span>life goes on. © 2026</span>
+        <span>Student Job & Internship Board</span>
+    </footer>
+</main>
+
+<div class="modal" id="jobModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closeModal" type="button">×</button>
+
+        <p class="eyebrow" id="formEyebrow">NEW OPPORTUNITY</p>
+        <h2 id="formTitle">Add a vacancy</h2>
+        <p class="modal-description">Fill in the information about the position.</p>
+
+        <form id="jobForm">
+            <label>Job title
+                <input name="title" required maxlength="150" placeholder="Junior Frontend Developer">
+            </label>
+
+            <label>Company
+                <input name="company" required maxlength="150" placeholder="Company name">
+            </label>
+
+            <div class="form-row">
+                <label>Country
+                    <select name="country" id="formCountry" required></select>
+                </label>
+                <label>City
+                    <input name="city" placeholder="Astana">
+                </label>
+            </div>
+
+            <div class="form-row">
+                <label>Salary
+                    <input name="salary" type="number" min="0" step="0.01" placeholder="250000">
+                </label>
+                <label>Currency
+                    <input name="currency" id="formCurrency" readonly>
+                </label>
+            </div>
+
+            <label>Job type
+                <select name="job_type" required>
+                    <option value="">Select job type</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Full-time">Full-time</option>
+                </select>
+            </label>
+
+            <label>Category
+                <select name="category_id" id="formCategory" required>
+                    <option value="">Select category</option>
+                </select>
+            </label>
+
+            <label>Description
+                <textarea name="description" required placeholder="Describe the responsibilities and requirements..."></textarea>
+            </label>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn" id="submitJob">Create vacancy</button>
+            </div>
+
+            <p id="formMessage"></p>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="detailsModal">
+    <div class="modal-content details-content">
+        <button class="close-btn" id="closeDetails" type="button">×</button>
+        <p class="eyebrow">VACANCY DETAILS</p>
+        <div id="detailsBody"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
